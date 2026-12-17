@@ -55,6 +55,8 @@ label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 .collapsed .t{font-weight:700;flex:1;min-width:55%}
 .meta{color:#9fb0c3;font-size:12px;white-space:nowrap}
 .empty{color:#9fb0c3;text-align:center;padding:30px 0}
+.sect{font-size:17px;font-weight:800;margin:16px 0 4px}.sect .meta{font-weight:400}
+.sect-note{color:#9fb0c3;font-size:13px;margin:0 0 10px}
 .tabs{display:flex;background:#17202e;border:1px solid #26344a;border-radius:999px;padding:4px;margin:10px 0 4px}
 .tabs button{flex:1;background:transparent;color:#9fb0c3;font-weight:700;padding:9px 0}
 .tabs button.on{background:#0284c7;color:#fff}
@@ -134,11 +136,15 @@ function feeBadge(it){if(it.fee_status==="paid")
  return it.fee_status==="unlisted"
  ?'<span class="badge b-unlisted">未列報名費</span>':'<span class="badge b-free">免費</span>'}
 function inPage(it){return page==="paid"?it.fee_status==="paid":it.fee_status!=="paid"}
+const CITY_ORDER=["台北市","新北市","基隆市","桃園市","新竹市","新竹縣","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義市","嘉義縣","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣","澎湖縣","金門縣","連江縣"];
+function cityVals(){const cs=[...new Set(items.filter(inPage).map(it=>it.city).filter(Boolean))];
+ return ["全部",...cs.sort((a,b)=>(CITY_ORDER.indexOf(a)<0?99:CITY_ORDER.indexOf(a))-(CITY_ORDER.indexOf(b)<0?99:CITY_ORDER.indexOf(b)))]}
+function renderCityChips(){const vals=cityVals();if(!vals.includes(sel.city))sel.city="全部";chips($("#cities"),vals,"city")}
 function setPage(p){if(page===p)return;page=p;
  $("#tabFree").classList.toggle("on",p==="free");$("#tabPaid").classList.toggle("on",p==="paid");
  $("#h1").textContent=p==="paid"?"付費戰鬥陀螺比賽":"免費戰鬥陀螺比賽";
  $("#swipehint").textContent=p==="paid"?"手指往右滑回免費賽事 →":"← 手指往左滑看付費賽事";
- render();window.scrollTo({top:0,behavior:"smooth"})}
+ renderCityChips();render();window.scrollTo({top:0,behavior:"smooth"})}
 function isNew(it){if(!it.created_at||!lastCollected)return false;
  return new Date(it.created_at)>=new Date(lastCollected)-6e4}
 const colors=[["#0c4a6e","#0284c7"],["#7c2d12","#f97316"],["#134e4a","#14b8a6"],["#831843","#ec4899"],["#365314","#84cc16"],["#713f12","#f59e0b"],["#581c87","#a855f7"],["#7f1d1d","#ef4444"]];
@@ -147,21 +153,23 @@ function calStart(it){if(it.checkin_at)return new Date(it.checkin_at);
  if(!it.time_known)start=new Date(taipeiDateKey(start)+"T09:00:00+08:00");return start}
 function calEnd(it,start){let end=it.event_end_at?new Date(it.event_end_at):new Date(new Date(it.event_at).getTime()+2*36e5);
  if(end<=start)end=new Date(start.getTime()+2*36e5);return end}
-function calDesc(it){return "報到："+(checkinText(it)||"見原文")+"\n開賽："+eventText(it)
+function calTitle(it){return (it.checkin_at?"戰鬥陀螺比賽報到：":"戰鬥陀螺比賽：")+it.title}
+function calDesc(it){return (it.checkin_at?"報到："+checkinText(it):"報到時間未公布，行事曆時間為開賽時間，請提早到場（以原文為準）")+"\n開賽："+eventText(it)
+ +(it.event_end_at?"":"\n結束時間未公布，行事曆預設 2 小時，實際以現場為準")
  +(it.time_known?"":"（時間未公布，暫定 09:00，以原文為準）")
  +"\n組別："+(it.division_text||it.division||"")+"\n獎品："+(it.prize||"")+"\n報名："+(it.registration_text||"")+"\n原文："+it.source_url}
 function ics(it){const start=calStart(it),end=calEnd(it,start);
  const pad=n=>String(n).padStart(2,"0");
  const stamp=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
  const ev=["BEGIN:VEVENT","UID:"+keyOf(it)+"@beyblade-tournaments","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),
- "SUMMARY:戰鬥陀螺比賽報到："+it.title,"LOCATION:"+(it.venue||"")+" "+(it.address||""),
+ "SUMMARY:"+calTitle(it),"LOCATION:"+(it.venue||"")+" "+(it.address||""),
  "DESCRIPTION:"+calDesc(it).replace(/\n/g,"\\n"),
- "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:比賽報到提醒","END:VALARM","END:VEVENT"].join("\r\n");
+ "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:"+(it.checkin_at?"比賽報到提醒":"比賽開賽提醒"),"END:VALARM","END:VEVENT"].join("\r\n");
  const blob=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//beyblade-tournaments//TW",ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=it.title+".ics";a.click();URL.revokeObjectURL(a.href)}
 function gcal(it){const start=calStart(it),end=calEnd(it,start);
  const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
- return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("戰鬥陀螺比賽報到："+it.title)+"&dates="+f(start)+"/"+f(end)
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(calTitle(it))+"&dates="+f(start)+"/"+f(end)
  +"&location="+encodeURIComponent((it.venue||"")+" "+(it.address||""))
  +"&details="+encodeURIComponent(calDesc(it))}
 function linkBtn(it){const k=esc(keyOf(it)),closed=["full","announced"].includes(it.registration_status);
@@ -230,9 +238,13 @@ function render(){renderRemind();
  list.sort((a,b)=>s==="capacity"?(b.capacity_count||0)-(a.capacity_count||0)
   :s==="regdeadline"?((a.registration_deadline_at?new Date(a.registration_deadline_at):new Date(864e13))-(b.registration_deadline_at?new Date(b.registration_deadline_at):new Date(864e13)))
   :new Date(a.event_at)-new Date(b.event_at));
- const newCount=items.filter(it=>daysLeft(it.event_at)>=0&&inPage(it)&&isNew(it)).length;
+ const newCount=list.filter(isNew).length;
  $("#count").textContent=(page==="paid"?"付費":"免費")+"共 "+list.length+" 場"+(newCount?" · 新增 "+newCount+" 場":"");
- $("#list").innerHTML=list.length?list.map(card).join(""):'<div class="empty">沒有符合的比賽</div>';
+ if(!list.length)$("#list").innerHTML='<div class="empty">沒有符合的比賽</div>';
+ else if(page==="free"){const freeList=list.filter(it=>it.fee_status==="free"),unList=list.filter(it=>it.fee_status==="unlisted");
+  $("#list").innerHTML=(freeList.length?'<div class="sect">確定免費 <span class="meta">'+freeList.length+' 場</span></div>'+freeList.map(card).join(""):"")
+  +(unList.length?'<div class="sect">費用未公布 <span class="meta">'+unList.length+' 場</span></div><p class="sect-note">原文未列報名費，參加前請先向主辦確認是否收費，不要直接當免費。</p>'+unList.map(card).join(""):"")}
+ else $("#list").innerHTML=list.map(card).join("");
  const active=q||Object.values(sel).some(v=>v!=="全部")||$("#onlyAvail").checked||$("#onlyUnjoined").checked||$("#onlyFav").checked;
  $("#ftoggle").innerHTML="篩選功能 "+($("#filters").classList.contains("open")?"▴":"▾")+(active?'<span class="dot"></span>':"")}
 function setJoined(key,val){if(val)joined[key]=taipeiDateKey(new Date());else delete joined[key];store.set("bt_joined",joined)}
@@ -286,13 +298,13 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
  if(ref&&Date.now()-ref>13*36e5){const w=$("#stale");w.style.display="block";
   w.textContent="⚠️ 資料可能已過期：上次蒐集為 "+fmtD(ref)+" "+fmtT(ref)+"，超過 13 小時未更新，報名前請以原文為準。"}
  chips($("#regions"),["全部",...new Set(items.map(it=>it.region).filter(Boolean))],"region");
- chips($("#cities"),["全部",...new Set(items.map(it=>it.city).filter(Boolean))],"city");
+ renderCityChips();
  chips($("#divisions"),["全部",...new Set(items.map(it=>it.division).filter(Boolean))],"division");
  chips($("#formats"),["全部",...new Set(items.map(it=>it.format).filter(Boolean))],"format");
  chips($("#plats"),["全部",...new Set(items.flatMap(it=>it.platforms||[]))],"plat");
  if(shareKey){expanded.add(shareKey);const sit=items.find(it=>keyOf(it)===shareKey);
   if(sit&&sit.fee_status==="paid"){page="paid";$("#tabFree").classList.remove("on");$("#tabPaid").classList.add("on");
-   $("#h1").textContent="付費戰鬥陀螺比賽";$("#swipehint").textContent="手指往右滑回免費賽事 →"}}
+   $("#h1").textContent="付費戰鬥陀螺比賽";$("#swipehint").textContent="手指往右滑回免費賽事 →";renderCityChips()}}
  render();
  if(shareKey){const el=document.getElementById("card-"+encodeURIComponent(shareKey));
   if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),150)}

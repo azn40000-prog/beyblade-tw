@@ -1,5 +1,5 @@
 {
- "updated_at": "2026/12/18 07:17",
+ "updated_at": "2026/12/18 07:27",
  "last_collected_at": "2026-12-17T23:06:54.603Z",
  "items": [
   {
@@ -59,7 +59,7 @@
    "host": "夾子園 萬華",
    "id": 23,
    "note": "G3官方賽免報名費",
-   "participation_url": "https://reurl.cc/Z2l06p",
+   "participation_url": null,
    "platforms": [
     "網站"
    ],
@@ -69,7 +69,7 @@
    "registration_deadline_at": null,
    "registration_status": "open",
    "registration_status_text": "",
-   "registration_text": "線上+現場報名",
+   "registration_text": "線上＋現場報名（報名方式見原文）",
    "source_url": "https://beybladeai.com/events/luma-g3_4f72312048f5a1b9468cd0f28e119e1d/",
    "time_known": true,
    "time_text": "",
@@ -225,7 +225,7 @@
    "venue": "玩聚屋"
   },
   {
-   "address": "台北市大安區粉紅屋-陀螺修道院",
+   "address": "台北市大安區樂業街70-1號1樓",
    "capacity_count": null,
    "capacity_text": "名額未公布",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -244,7 +244,7 @@
    "host": "樂業盃",
    "id": 58,
    "note": "20:00、22:00 兩場",
-   "participation_url": null,
+   "participation_url": "https://forms.gle/M68N2tLk6GP7HTKaA",
    "platforms": [
     "Threads"
    ],
@@ -254,7 +254,7 @@
    "registration_deadline_at": null,
    "registration_status": "open",
    "registration_status_text": "",
-   "registration_text": "表單報名（連結見原文）",
+   "registration_text": "Google 表單報名",
    "source_url": "https://www.threads.com/@mkfufu_liao/post/DhCe_UaEnXi",
    "time_known": true,
    "time_text": "",
@@ -262,7 +262,7 @@
    "venue": "粉紅屋-陀螺修道院"
   },
   {
-   "address": "台北市大安區粉紅屋-陀螺修道院",
+   "address": "台北市大安區樂業街70-1號1樓",
    "capacity_count": null,
    "capacity_text": "名額未公布",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -281,7 +281,7 @@
    "host": "樂業盃",
    "id": 59,
    "note": "20:00、22:00 兩場",
-   "participation_url": null,
+   "participation_url": "https://forms.gle/M68N2tLk6GP7HTKaA",
    "platforms": [
     "Threads"
    ],
@@ -291,7 +291,7 @@
    "registration_deadline_at": null,
    "registration_status": "open",
    "registration_status_text": "",
-   "registration_text": "表單報名（連結見原文）",
+   "registration_text": "Google 表單報名",
    "source_url": "https://www.threads.com/@mkfufu_liao/post/DhCe_UaEnXi",
    "time_known": true,
    "time_text": "",
@@ -411,7 +411,7 @@
    "venue": "日月潭伊達邵碼頭廣場"
   },
   {
-   "address": "屏東縣潮州鎮不一樣鱷魚生態農場",
+   "address": "",
    "capacity_count": 64,
    "capacity_text": "上限 64 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -934,7 +934,7 @@
    "venue": "玩具無雙（員林）"
   },
   {
-   "address": "彰化縣溪湖鎮澤民宮",
+   "address": "",
    "capacity_count": 64,
    "capacity_text": "64 人，備取 20 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -971,7 +971,7 @@
    "venue": "溪湖澤民宮"
   },
   {
-   "address": "高雄市前鎮區草衙仁愛教會廣場",
+   "address": "",
    "capacity_count": null,
    "capacity_text": "名額未公布",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -1082,7 +1082,7 @@
    "venue": "台中市太平區中興路24號"
   },
   {
-   "address": "新北市鶯歌區二橋永安宮",
+   "address": "",
    "capacity_count": 32,
    "capacity_text": "上限 32 人",
    "checked_at": "2026-12-17T22:52:51.454Z",
@@ -1268,7 +1268,7 @@
    "venue": "尼可拉（大溪）"
   },
   {
-   "address": "台北市內湖區（地址見原文）",
+   "address": "",
    "capacity_count": 16,
    "capacity_text": "8 人開賽，上限 16 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -1490,7 +1490,7 @@
    "venue": "老虎蜜蜂遊樂園-觀音直營店"
   },
   {
-   "address": "高雄市新光三越左營店10F",
+   "address": "",
    "capacity_count": 384,
    "capacity_text": "上限 384 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -1713,7 +1713,7 @@
    "venue": "2C2K"
   },
   {
-   "address": "台中市南屯區大墩一街",
+   "address": "",
    "capacity_count": 64,
    "capacity_text": "公開組 32 人開賽上限 64 人、兒童組 16 人開賽",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -2233,7 +2233,7 @@
    "venue": "夾子園 礁溪"
   },
   {
-   "address": "屏東縣林邊鄉大金池海釣場",
+   "address": "",
    "capacity_count": 48,
    "capacity_text": "32 人開賽，限 48 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -2307,7 +2307,7 @@
    "venue": "遠翔玩具（宜蘭市）"
   },
   {
-   "address": "新北市五股區成泰路三段",
+   "address": "新北市五股區成泰路三段477巷14號",
    "capacity_count": 32,
    "capacity_text": "16 人開賽，上限 32 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -2325,8 +2325,8 @@
    "format": "自辦賽",
    "host": "陳Q",
    "id": 74,
-   "note": "",
-   "participation_url": null,
+   "note": "「10元」指零件計價規則，不是報名費；報名費150元，計價細則見原文",
+   "participation_url": "https://forms.gle/T3R8mCwNrxTKFeUa9",
    "platforms": [
     "Threads"
    ],
@@ -2336,15 +2336,15 @@
    "registration_deadline_at": null,
    "registration_status": "open",
    "registration_status_text": "",
-   "registration_text": "表單報名（連結見原文）",
+   "registration_text": "Google 表單報名",
    "source_url": "https://www.threads.com/@xiao_ho0215/post/DhAkv7Fk1Hz",
    "time_known": true,
    "time_text": "",
    "title": "陳Q聖誕系列賽10元陀螺盃",
-   "venue": "新北市五股區成泰路三段"
+   "venue": "陳Q"
   },
   {
-   "address": "台南市東區府城異寵",
+   "address": "",
    "capacity_count": 48,
    "capacity_text": "兒童組上限 32 人、混齡上限 48 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
@@ -2418,7 +2418,7 @@
    "venue": "五結鄉孝威艮安宮"
   },
   {
-   "address": "高雄市遠雄一靚接待中心（地址見原文）",
+   "address": "",
    "capacity_count": 32,
    "capacity_text": "限 32 人",
    "checked_at": "2026-12-17T22:17:27.940Z",
@@ -2529,7 +2529,7 @@
    "venue": "新竹大遠百1樓正門口"
   },
   {
-   "address": "新竹市新竹實驗中學體育館",
+   "address": "",
    "capacity_count": null,
    "capacity_text": "名額未公布",
    "checked_at": "2026-12-17T22:52:51.454Z",
@@ -2566,7 +2566,7 @@
    "venue": "新竹實驗中學體育館"
   },
   {
-   "address": "新竹市新竹實驗中學體育館",
+   "address": "",
    "capacity_count": 144,
    "capacity_text": "限額 144 人",
    "checked_at": "2026-12-17T22:52:51.454Z",
@@ -2678,24 +2678,24 @@
   },
   {
    "address": "",
-   "capacity_count": null,
-   "capacity_text": "名額未公布",
+   "capacity_count": 16,
+   "capacity_text": "每場上限 16 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
-   "checkin_at": null,
-   "checkin_text": "",
+   "checkin_at": "2027-01-06T09:00:00.000Z",
+   "checkin_text": "17:00-20:00 入場",
    "city": "台北市",
    "created_at": "2026-12-17T23:06:54.603Z",
    "division": "親子組",
    "division_text": "親子組",
-   "event_at": "2027-01-06T01:00:00.000Z",
-   "event_end_at": null,
-   "fee_amount": null,
-   "fee_status": "unlisted",
-   "fee_text": "",
+   "event_at": "2027-01-06T09:00:00.000Z",
+   "event_end_at": "2027-01-06T12:00:00.000Z",
+   "fee_amount": 499,
+   "fee_status": "paid",
+   "fee_text": "499元/人（含3小時門票）",
    "format": "自辦賽",
    "host": "Stay",
    "id": 75,
-   "note": "原文未列報名費；3/14 桃園水岸16強總決賽",
+   "note": "499元/人含3小時門票，同行家人359元、嬰兒150元；共8場資格賽，3/14桃園水岸16強總決賽（總決賽見原文）",
    "participation_url": "https://reurl.cc/NnX2Ve",
    "platforms": [
     "IG"
@@ -2708,31 +2708,31 @@
    "registration_status_text": "",
    "registration_text": "線上報名",
    "source_url": "https://www.instagram.com/reel/DhAqTK2xkCR/",
-   "time_known": false,
-   "time_text": "1/6 起每週三資格賽，時間地點見原文；3/14 桃園水岸16強總決賽",
+   "time_known": true,
+   "time_text": "1/6 起每週三資格賽，共8場；17:00-20:00 入場",
    "title": "Stay親子戰鬥陀螺同樂賽 台北資格賽",
-   "venue": "Stay 台北資格賽（地點見原文）"
+   "venue": "Stay 台北健康店"
   },
   {
    "address": "",
-   "capacity_count": null,
-   "capacity_text": "名額未公布",
+   "capacity_count": 16,
+   "capacity_text": "每場上限 16 人",
    "checked_at": "2026-12-17T23:06:54.603Z",
-   "checkin_at": null,
-   "checkin_text": "",
+   "checkin_at": "2027-01-08T09:00:00.000Z",
+   "checkin_text": "17:00-20:00 入場",
    "city": "桃園市",
    "created_at": "2026-12-17T23:06:54.603Z",
    "division": "親子組",
    "division_text": "親子組",
-   "event_at": "2027-01-08T01:00:00.000Z",
-   "event_end_at": null,
-   "fee_amount": null,
-   "fee_status": "unlisted",
-   "fee_text": "",
+   "event_at": "2027-01-08T09:00:00.000Z",
+   "event_end_at": "2027-01-08T12:00:00.000Z",
+   "fee_amount": 499,
+   "fee_status": "paid",
+   "fee_text": "499元/人（含3小時門票）",
    "format": "自辦賽",
    "host": "Stay",
    "id": 76,
-   "note": "原文未列報名費；3/14 桃園水岸16強總決賽",
+   "note": "499元/人含3小時門票，同行家人359元、嬰兒150元；共8場資格賽，3/14桃園水岸16強總決賽（總決賽見原文）",
    "participation_url": "https://reurl.cc/NnX2Ve",
    "platforms": [
     "IG"
@@ -2745,13 +2745,13 @@
    "registration_status_text": "",
    "registration_text": "線上報名",
    "source_url": "https://www.instagram.com/reel/DhAqTK2xkCR/",
-   "time_known": false,
-   "time_text": "1/8 起每週五資格賽，時間地點見原文；3/14 桃園水岸16強總決賽",
+   "time_known": true,
+   "time_text": "1/8 起每週五資格賽，共8場；17:00-20:00 入場",
    "title": "Stay親子戰鬥陀螺同樂賽 桃園資格賽",
-   "venue": "Stay 桃園資格賽（地點見原文）"
+   "venue": "Stay 桃園水岸店"
   },
   {
-   "address": "臺北市中山區玉門街1號",
+   "address": "台北市中山區玉門街1號",
    "capacity_count": 48,
    "capacity_text": "抽選 48 位",
    "checked_at": "2026-12-17T22:17:27.940Z",
@@ -2788,7 +2788,7 @@
    "venue": "臺北花博爭艷館"
   },
   {
-   "address": "臺北市中山區玉門街1號",
+   "address": "台北市中山區玉門街1號",
    "capacity_count": 48,
    "capacity_text": "抽選 48 位",
    "checked_at": "2026-12-17T22:17:27.940Z",
