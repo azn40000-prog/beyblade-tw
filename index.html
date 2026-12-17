@@ -18,6 +18,10 @@
 .bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
 button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 14px;background:#1e2a3d;color:#eef2f8}
 button.primary{background:#0284c7;color:#fff;font-weight:700}
+button.cancel{background:#dc2626;color:#fff;font-weight:700;white-space:nowrap}
+.collapsed button.cancel{margin-left:auto;padding:6px 12px;font-size:13px}
+.remind button.cancel{padding:6px 12px;font-size:13px}
+.acts button.cancel{padding:8px 16px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f43f5e;margin-left:6px;vertical-align:2px}
 .filters{display:none;background:#17202e;border:1px solid #26344a;border-radius:14px;padding:12px;margin-bottom:12px}
 .filters.open{display:block}
@@ -184,12 +188,12 @@ function renderRemind(){const mine=items.filter(isJoined).sort((a,b)=>new Date(a
  let h="<h2>🌀 我的比賽提醒</h2>";
  if(!mine.length)h+="<p>標記「已報名」後，這裡會依比賽日期列出你報名的場次。</p>";
  h+=mine.map(it=>'<div class="item"><span>'+esc(it.title)+' '+eventBadge(it)+'<br><span class="meta">'+esc(eventText(it))
-  +(checkinText(it)?' · 報到 '+esc(checkinText(it)):'')+' · '+esc(it.city||"")+' '+esc(it.venue||"")+'</span></span><a href="'+esc(it.source_url)+'" target="_blank" rel="noopener">看原文 ↗</a></div>').join("");
+  +(checkinText(it)?' · 報到 '+esc(checkinText(it)):'')+' · '+esc(it.city||"")+' '+esc(it.venue||"")+'</span></span><a href="'+esc(it.source_url)+'" target="_blank" rel="noopener">看原文 ↗</a><button class="cancel" data-unjoin="'+esc(keyOf(it))+'">取消報名</button></div>').join("");
  $("#remind").innerHTML=h}
 function card(it,i){const key=keyOf(it),isJ=isJoined(it),dim=["full","announced"].includes(it.registration_status);
  const hl=shareKey===key?" hl":"";
  if(isJ&&!expanded.has(key)){
-  return '<div class="card'+hl+'" id="card-'+esc(encodeURIComponent(key))+'"><div class="collapsed" data-expand="'+esc(key)+'"><span class="t">'+esc(it.title)+'</span><span class="badge b-free">已報名</span>'+statusBadge(it)+'<span class="meta">'+esc(fmtD(new Date(it.event_at)))+' · '+esc(it.city||"")+'</span>'+eventBadge(it)+'</div></div>'}
+  return '<div class="card'+hl+'" id="card-'+esc(encodeURIComponent(key))+'"><div class="collapsed" data-expand="'+esc(key)+'"><span class="t">'+esc(it.title)+'</span><span class="badge b-free">已報名</span>'+statusBadge(it)+'<span class="meta">'+esc(fmtD(new Date(it.event_at)))+' · '+esc(it.city||"")+'</span>'+eventBadge(it)+'<button class="cancel" data-unjoin="'+esc(key)+'">取消報名</button></div></div>'}
  if(!DEFAULT_OPEN_CITIES.has(it.city)&&!expanded.has(key)&&shareKey!==key){
   return '<div class="card'+(dim?" dim":"")+hl+'" id="card-'+esc(encodeURIComponent(key))+'"><div class="collapsed" data-expand="'+esc(key)+'"><span class="t">'+esc(it.title)+'</span>'+(isNew(it)?'<span class="badge b-new">新增</span>':"")+statusBadge(it)+feeBadge(it)+'<span class="meta">'+esc(fmtD(new Date(it.event_at)))+' · '+esc(it.city||"")+' ▾</span>'+eventBadge(it)+'</div></div>'}
  const c=colors[i%colors.length],dl=daysLeft(it.event_at);
@@ -212,7 +216,7 @@ function card(it,i){const key=keyOf(it),isJ=isJoined(it),dim=["full","announced"
  +'<div class="how">報名方式：'+esc(it.registration_text||"見原文")+'</div>'
  +(it.note?'<div class="note">'+esc(it.note)+'</div>':"")
  +'<div class="acts">'+linkBtn(it)
- +(isJ?'<button data-unjoin="'+esc(key)+'">取消已報名</button>':'<button data-join="'+esc(key)+'">標記已報名</button>')
+ +(isJ?'<button class="cancel" data-unjoin="'+esc(key)+'">取消報名</button>':'<button data-join="'+esc(key)+'">標記已報名</button>')
  +'<button data-ics="'+esc(key)+'">加入行事曆</button><a href="'+esc(gcal(it))+'" target="_blank" rel="noopener"><button>Google 行事曆</button></a>'
  +'<button data-share="'+esc(key)+'">分享</button>'
  +(!DEFAULT_OPEN_CITIES.has(it.city)?'<button data-collapse="'+esc(key)+'">收合</button>':"")
