@@ -6,9 +6,8 @@
 <title>戰鬥陀螺比賽</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10141c;color:#eef2f8;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:14px 12px 40px}
-h1{font-size:22px;margin:4px 0 2px;white-space:nowrap}
-.sub{color:#9fb0c3;font-size:13px;margin-bottom:10px}
+.wrap{max-width:760px;margin:0 auto;padding:8px 12px 40px}
+.sub{color:#9fb0c3;font-size:13px}
 .warn{background:#451a03;border:1px solid #b45309;color:#fde68a;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 .remind{background:#17202e;border:1px solid #26344a;border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .remind h2{font-size:16px;margin:0 0 4px}.remind p{margin:0;color:#b7c5d8;font-size:13px}
@@ -57,7 +56,7 @@ label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 .empty{color:#9fb0c3;text-align:center;padding:30px 0}
 .sect{font-size:17px;font-weight:800;margin:16px 0 4px}.sect .meta{font-weight:400}
 .sect-note{color:#9fb0c3;font-size:13px;margin:0 0 10px}
-.tabs{display:flex;background:#17202e;border:1px solid #26344a;border-radius:999px;padding:4px;margin:10px 0 4px}
+.tabs{display:flex;background:#17202e;border:1px solid #26344a;border-radius:999px;padding:4px;margin:8px 0 4px}
 .tabs button{flex:1;background:transparent;color:#9fb0c3;font-weight:700;padding:9px 0}
 .tabs button.on{background:#0284c7;color:#fff}
 .tabs button.on.paid{background:#b45309}
@@ -69,8 +68,6 @@ label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 </head>
 <body>
 <div class="wrap">
-<h1 id="h1">免費戰鬥陀螺比賽</h1>
-<div class="sub" id="updated">載入中…</div>
 <div class="warn" id="stale" style="display:none"></div>
 <div class="remind" id="remind"></div>
 <div class="tabs" role="tablist">
@@ -142,7 +139,6 @@ function cityVals(){const cs=[...new Set(items.filter(inPage).map(it=>it.city).f
 function renderCityChips(){const vals=cityVals();if(!vals.includes(sel.city))sel.city="全部";chips($("#cities"),vals,"city")}
 function setPage(p){if(page===p)return;page=p;
  $("#tabFree").classList.toggle("on",p==="free");$("#tabPaid").classList.toggle("on",p==="paid");
- $("#h1").textContent=p==="paid"?"付費戰鬥陀螺比賽":"免費戰鬥陀螺比賽";
  $("#swipehint").textContent=p==="paid"?"手指往右滑回免費賽事 →":"← 手指往左滑看付費賽事";
  renderCityChips();render();window.scrollTo({top:0,behavior:"smooth"})}
 function isNew(it){if(!it.created_at||!lastCollected)return false;
@@ -293,7 +289,6 @@ document.addEventListener("touchend",e=>{if(touchX===null)return;const t=e.chang
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
  items=(data.items||[]).filter(it=>daysLeft(it.event_at)>=0);
  lastCollected=data.last_collected_at||null;
- $("#updated").textContent="資料更新："+(data.updated_at||"")+"（台北時間）· 每天中午12點與午夜12點自動更新";
  const ref=lastCollected?new Date(lastCollected):null;
  if(ref&&Date.now()-ref>13*36e5){const w=$("#stale");w.style.display="block";
   w.textContent="⚠️ 資料可能已過期：上次蒐集為 "+fmtD(ref)+" "+fmtT(ref)+"，超過 13 小時未更新，報名前請以原文為準。"}
@@ -304,12 +299,12 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
  chips($("#plats"),["全部",...new Set(items.flatMap(it=>it.platforms||[]))],"plat");
  if(shareKey){expanded.add(shareKey);const sit=items.find(it=>keyOf(it)===shareKey);
   if(sit&&sit.fee_status==="paid"){page="paid";$("#tabFree").classList.remove("on");$("#tabPaid").classList.add("on");
-   $("#h1").textContent="付費戰鬥陀螺比賽";$("#swipehint").textContent="手指往右滑回免費賽事 →";renderCityChips()}}
+   $("#swipehint").textContent="手指往右滑回免費賽事 →";renderCityChips()}}
  render();
  if(shareKey){const el=document.getElementById("card-"+encodeURIComponent(shareKey));
   if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),150)}
  setTimeout(checkPending,600);
-}).catch(()=>{$("#updated").textContent="資料載入失敗，請重新整理";});
+}).catch(()=>{const w=$("#stale");w.style.display="block";w.textContent="資料載入失敗，請重新整理";});
 </script>
 </body>
 </html>
