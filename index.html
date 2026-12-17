@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費戰鬥陀螺比賽</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141c;color:#eef2f8;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+h1{font-size:22px;margin:4px 0 2px;white-space:nowrap}
+.sub{color:#9fb0c3;font-size:13px;margin-bottom:10px}
+.remind{background:#17202e;border:1px solid #26344a;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.remind h2{font-size:16px;margin:0 0 4px}.remind p{margin:0;color:#b7c5d8;font-size:13px}
+.remind .item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #223149;font-size:14px}
+.remind a{color:#7dd3fc;text-decoration:none;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.today{background:#f43f5e;color:#fff}.soon{background:#fbbf24;color:#3d2a00}.done{background:#334155;color:#cbd5e1}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 14px;background:#1e2a3d;color:#eef2f8}
+button.primary{background:#0284c7;color:#fff;font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f43f5e;margin-left:6px;vertical-align:2px}
+.filters{display:none;background:#17202e;border:1px solid #26344a;border-radius:14px;padding:12px;margin-bottom:12px}
+.filters.open{display:block}
+.filters input[type=search],.filters select{width:100%;padding:9px;border-radius:10px;border:1px solid #334a68;background:#10141c;color:#eef2f8;margin-bottom:8px;font:inherit}
+.flabel{font-size:12px;color:#9fb0c3;margin:6px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.chip{padding:5px 11px;font-size:13px}.chip.on{background:#0284c7;color:#fff;font-weight:700}
+label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.card{background:#151d2a;border:1px solid #26344a;border-radius:16px;margin-bottom:12px;overflow:hidden}
+.prize{padding:10px 14px;color:#fff}
+.prize .top{display:flex;align-items:center;gap:6px;font-size:13px;flex-wrap:wrap}
+.plat{background:rgba(0,0,0,.35);padding:2px 9px;border-radius:999px;font-weight:700}
+.heart{margin-left:auto;background:rgba(0,0,0,.25);width:34px;height:34px;padding:0;font-size:17px}
+.heart.on{color:#f43f5e}
+.prize .row{display:flex;align-items:center;gap:10px;margin-top:4px}
+.prize .name{font-size:24px;font-weight:800;line-height:1.25;flex:1}
+.win{background:rgba(0,0,0,.35);padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.body{padding:10px 14px 12px}
+.title{font-size:18px;font-weight:800;line-height:1.3}
+.host{color:#9fb0c3;font-size:13px;margin:2px 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.b-div{background:#164e63;color:#a5f3fc}.b-free{background:#134e4a;color:#99f6e4}.b-left{background:#f43f5e;color:#fff}.b-cap{background:#3b0764;color:#e9d5ff}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;background:#10141c;border-radius:10px;padding:8px 10px;font-size:14px;margin-bottom:8px}
+.info b{color:#7dd3fc}
+.how{font-size:14px;line-height:1.55}.note{color:#9fb0c3;font-size:13px;margin-top:4px;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts a{text-decoration:none}
+.collapsed{display:flex;gap:8px;align-items:center;padding:10px 14px;cursor:pointer;flex-wrap:wrap}
+.collapsed .t{font-weight:700;flex:1}
+.meta{color:#9fb0c3;font-size:12px;white-space:nowrap}
+.empty{color:#9fb0c3;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>免費戰鬥陀螺比賽</h1>
+<div class="sub" id="updated">載入中…</div>
+<div class="remind" id="remind"></div>
+<div class="bar"><button id="ftoggle">篩選功能 ▾</button><span class="sub" id="count" style="margin:0"></span></div>
+<div class="filters" id="filters">
+<input type="search" id="q" placeholder="搜尋比賽、地點、主辦、獎品…">
+<div class="flabel">地區</div><div class="chips" id="regions"></div>
+<div class="flabel">縣市</div><div class="chips" id="cities"></div>
+<div class="flabel">組別</div><div class="chips" id="divisions"></div>
+<div class="flabel">賽制</div><div class="chips" id="formats"></div>
+<div class="flabel">平台</div><div class="chips" id="plats"></div>
+<select id="sort">
+<option value="event">排序：比賽日期近到遠</option>
+<option value="regdeadline">排序：報名截止近到遠</option>
+<option value="capacity">排序：名額多到少</option>
+</select>
+<label class="tgl"><input type="checkbox" id="onlyUnjoined"> 只看未報名</label>
+<label class="tgl"><input type="checkbox" id="onlyFav"> 只看收藏</label>
+<label class="tgl"><input type="checkbox" id="showExpired"> 顯示已結束</label>
+</div>
+<div id="list"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let items=[],expanded=new Set();
+let sel={region:"全部",city:"全部",division:"全部",format:"全部",plat:"全部"};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let joined=store.get("bt_joined"),favs=store.get("bt_favs");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ="Asia/Taipei";
+const fmtD=d=>new Intl.DateTimeFormat("zh-TW",{timeZone:TZ,month:"numeric",day:"numeric"}).format(d);
+const fmtW=d=>new Intl.DateTimeFormat("zh-TW",{timeZone:TZ,weekday:"short"}).format(d);
+const fmtT=d=>new Intl.DateTimeFormat("zh-TW",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+function taipeiDateKey(d){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
+function daysLeft(date){const a=new Date(taipeiDateKey(new Date())+"T00:00:00+08:00"),b=new Date(taipeiDateKey(new Date(date))+"T00:00:00+08:00");return Math.round((b-a)/864e5)}
+function eventText(it){const d=new Date(it.event_at);
+ let s=fmtD(d)+"（"+fmtW(d).replace("週","")+"）";
+ if(it.time_known)s+=" "+fmtT(d);else if(it.time_text)s+=" "+it.time_text;
+ if(it.event_end_at&&it.time_known)s+="–"+fmtT(new Date(it.event_end_at));
+ return s}
+function regText(it){if(it.registration_deadline_at){const d=new Date(it.registration_deadline_at);return "報名截止："+fmtD(d)+" "+fmtT(d)}
+ return "報名截止：未公布（"+(it.registration_text||"見原文")+"）"}
+function eventBadge(it){const dl=daysLeft(it.event_at);
+ if(dl<0)return '<span class="badge done">已結束</span>';
+ if(dl===0)return '<span class="badge today">今天比賽</span>';
+ if(dl===1)return '<span class="badge soon">明天比賽</span>';
+ if(dl<=3)return '<span class="badge soon">即將比賽</span>';return ""}
+const colors=[["#0c4a6e","#0284c7"],["#7c2d12","#f97316"],["#134e4a","#14b8a6"],["#831843","#ec4899"],["#365314","#84cc16"],["#713f12","#f59e0b"],["#581c87","#a855f7"],["#7f1d1d","#ef4444"]];
+function calStart(it){let start=new Date(it.event_at);
+ if(!it.time_known)start=new Date(taipeiDateKey(start)+"T09:00:00+08:00");return start}
+function ics(it){const start=calStart(it);
+ const end=it.event_end_at?new Date(it.event_end_at):new Date(start.getTime()+2*36e5);
+ const pad=n=>String(n).padStart(2,"0");
+ const stamp=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+pad(d.getUTCHours())+pad(d.getUTCMinutes())+"00Z";
+ const ev=["BEGIN:VEVENT","UID:"+it.source_url+"@beyblade-tournaments","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),
+ "SUMMARY:戰鬥陀螺比賽："+it.title,"LOCATION:"+(it.venue||"")+" "+(it.address||""),
+ "DESCRIPTION:組別："+(it.division_text||it.division||"")+"\\n獎品："+(it.prize||"")+"\\n報名："+(it.registration_text||"")+"\\n原文："+it.source_url,
+ "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:比賽提醒","END:VALARM","END:VEVENT"].join("\r\n");
+ const blob=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//beyblade-tournaments//TW",ev,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=it.title+".ics";a.click();URL.revokeObjectURL(a.href)}
+function gcal(it){const start=calStart(it);
+ const end=it.event_end_at?new Date(it.event_end_at):new Date(start.getTime()+2*36e5);
+ const f=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("戰鬥陀螺比賽："+it.title)+"&dates="+f(start)+"/"+f(end)
+ +"&location="+encodeURIComponent((it.venue||"")+" "+(it.address||""))
+ +"&details="+encodeURIComponent("組別："+(it.division_text||"")+"\n獎品："+(it.prize||"")+"\n報名："+(it.registration_text||"")+"\n原文："+it.source_url)}
+function linkBtn(it){if(it.participation_url)return '<a href="'+esc(it.participation_url)+'" target="_blank" rel="noopener"><button class="primary">到報名頁 ↗</button></a>'
+ +'<a href="'+esc(it.source_url)+'" target="_blank" rel="noopener"><button>看原文 ↗</button></a>';
+ return '<a href="'+esc(it.source_url)+'" target="_blank" rel="noopener"><button class="primary">到原文報名 ↗</button></a>'}
+function renderRemind(){const mine=items.filter(it=>joined[it.source_url]).sort((a,b)=>new Date(a.event_at)-new Date(b.event_at));
+ let h="<h2>🌀 我的比賽提醒</h2>";
+ if(!mine.length)h+="<p>標記「已報名」後，這裡會依比賽日期列出你報名的場次。</p>";
+ h+=mine.map(it=>'<div class="item"><span>'+esc(it.title)+' '+eventBadge(it)+'<br><span class="meta">'+esc(eventText(it))+' · '+esc(it.city||"")+' '+esc(it.venue||"")+'</span></span><a href="'+esc(it.source_url)+'" target="_blank" rel="noopener">看原文 ↗</a></div>').join("");
+ $("#remind").innerHTML=h}
+function card(it,i){const key=it.source_url;const isJ=!!joined[key];
+ if(isJ&&!expanded.has(key)){
+  return '<div class="card"><div class="collapsed" data-expand="'+esc(key)+'"><span class="t">'+esc(it.title)+'</span><span class="badge b-free">已報名</span><span class="meta">'+esc(fmtD(new Date(it.event_at)))+' · '+esc(it.city||"")+'</span>'+eventBadge(it)+'</div></div>'}
+ const c=colors[i%colors.length];const dl=daysLeft(it.event_at);
+ return '<div class="card"><div class="prize" style="background:linear-gradient(120deg,'+c[0]+','+c[1]+')">'
+ +'<div class="top">'+(it.platforms||[]).map(p=>'<span class="plat">'+esc(p)+'</span>').join("")+'<span>'+esc(it.format||"")+'</span>'
+ +'<button class="heart'+(favs[key]?" on":"")+'" data-fav="'+esc(key)+'">'+(favs[key]?"♥":"♡")+'</button></div>'
+ +'<div class="row"><div class="name">'+esc(fmtD(new Date(it.event_at)))+" "+esc(it.city||"")+'</div><span class="win">'+esc(it.capacity_text||"名額見原文")+'</span></div></div>'
+ +'<div class="body"><div class="title">'+esc(it.title)+'</div><div class="host">主辦：'+esc(it.host||"")+'</div>'
+ +'<div class="badges"><span class="badge b-div">'+esc(it.division_text||it.division||"")+'</span><span class="badge b-free">免費</span>'
+ +'<span class="badge b-left">'+(dl<0?"已結束":dl===0?"今天比賽":"剩 "+dl+" 天")+'</span>'
+ +(it.capacity_text?'<span class="badge b-cap">'+esc(it.capacity_text)+'</span>':"")+'</div>'
+ +'<div class="info"><span>比賽：<b>'+esc(eventText(it))+'</b></span><span>'+esc(regText(it))+'</span></div>'
+ +'<div class="how">地點：'+esc(it.venue||"")+(it.address?"（"+esc(it.address)+"）":"")+'</div>'
+ +'<div class="how">獎品：'+esc(it.prize||"未公布")+'</div>'
+ +'<div class="how">報名方式：'+esc(it.registration_text||"見原文")+'</div>'
+ +(it.note?'<div class="note">'+esc(it.note)+'</div>':"")
+ +'<div class="acts">'+linkBtn(it)
+ +(isJ?'<button data-unjoin="'+esc(key)+'">取消已報名</button>':'<button data-join="'+esc(key)+'">標記已報名</button>')
+ +'<button data-ics="'+esc(key)+'">加入行事曆</button><a href="'+esc(gcal(it))+'" target="_blank" rel="noopener"><button>Google 行事曆</button></a>'
+ +'</div></div></div>'}
+function render(){renderRemind();
+ const q=$("#q").value.trim();let list=items.filter(it=>{
+  if(!$("#showExpired").checked&&daysLeft(it.event_at)<0)return false;
+  if(sel.region!=="全部"&&it.region!==sel.region)return false;
+  if(sel.city!=="全部"&&it.city!==sel.city)return false;
+  if(sel.division!=="全部"&&it.division!==sel.division)return false;
+  if(sel.format!=="全部"&&it.format!==sel.format)return false;
+  if(sel.plat!=="全部"&&!(it.platforms||[]).includes(sel.plat))return false;
+  if($("#onlyUnjoined").checked&&joined[it.source_url])return false;
+  if($("#onlyFav").checked&&!favs[it.source_url])return false;
+  if(q&&!(it.title+(it.venue||"")+(it.city||"")+(it.host||"")+(it.prize||"")).includes(q))return false;return true});
+ const s=$("#sort").value;
+ list.sort((a,b)=>s==="capacity"?(b.capacity_count||0)-(a.capacity_count||0)
+  :s==="regdeadline"?((a.registration_deadline_at?new Date(a.registration_deadline_at):new Date(864e13))-(b.registration_deadline_at?new Date(b.registration_deadline_at):new Date(864e13)))
+  :new Date(a.event_at)-new Date(b.event_at));
+ $("#count").textContent="共 "+list.length+" 場";
+ $("#list").innerHTML=list.length?list.map(card).join(""):'<div class="empty">沒有符合的比賽</div>';
+ const active=q||Object.values(sel).some(v=>v!=="全部")||$("#onlyUnjoined").checked||$("#onlyFav").checked||$("#showExpired").checked;
+ $("#ftoggle").innerHTML="篩選功能 "+($("#filters").classList.contains("open")?"▴":"▾")+(active?'<span class="dot"></span>':"")}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-join],[data-unjoin],[data-fav],[data-ics],[data-expand]");if(!t)return;
+ const find=k=>items.find(it=>it.source_url===k);
+ if(t.dataset.join){joined[t.dataset.join]=taipeiDateKey(new Date());store.set("bt_joined",joined)}
+ if(t.dataset.unjoin){delete joined[t.dataset.unjoin];store.set("bt_joined",joined);expanded.delete(t.dataset.unjoin)}
+ if(t.dataset.fav){favs[t.dataset.fav]?delete favs[t.dataset.fav]:favs[t.dataset.fav]=1;store.set("bt_favs",favs)}
+ if(t.dataset.ics){ics(find(t.dataset.ics));return}
+ if(t.dataset.expand){expanded.add(t.dataset.expand)}
+ render()});
+$("#ftoggle").onclick=()=>{$("#filters").classList.toggle("open");render()};
+["q","sort","onlyUnjoined","onlyFav","showExpired"].forEach(id=>$("#"+id).addEventListener("input",render));
+function chips(el,vals,key){el.innerHTML=vals.map(v=>'<button class="chip'+(sel[key]===v?" on":"")+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("");
+ el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel[key]=b.dataset.v;chips(el,vals,key);render()})}
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
+ items=data.items||[];
+ $("#updated").textContent="資料更新："+(data.updated_at||"")+"（台北時間）· 每天中午12點與午夜12點自動更新";
+ chips($("#regions"),["全部",...new Set(items.map(it=>it.region).filter(Boolean))],"region");
+ chips($("#cities"),["全部",...new Set(items.map(it=>it.city).filter(Boolean))],"city");
+ chips($("#divisions"),["全部",...new Set(items.map(it=>it.division).filter(Boolean))],"division");
+ chips($("#formats"),["全部",...new Set(items.map(it=>it.format).filter(Boolean))],"format");
+ chips($("#plats"),["全部",...new Set(items.flatMap(it=>it.platforms||[]))],"plat");
+ render();
+}).catch(()=>{$("#updated").textContent="資料載入失敗，請重新整理";});
+</script>
+</body>
+</html>
