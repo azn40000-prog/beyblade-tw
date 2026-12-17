@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>免費戰鬥陀螺比賽</title>
+<title>戰鬥陀螺比賽</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10141c;color:#eef2f8;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:14px 12px 40px}
@@ -55,16 +55,27 @@ label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 .collapsed .t{font-weight:700;flex:1;min-width:55%}
 .meta{color:#9fb0c3;font-size:12px;white-space:nowrap}
 .empty{color:#9fb0c3;text-align:center;padding:30px 0}
+.tabs{display:flex;background:#17202e;border:1px solid #26344a;border-radius:999px;padding:4px;margin:10px 0 4px}
+.tabs button{flex:1;background:transparent;color:#9fb0c3;font-weight:700;padding:9px 0}
+.tabs button.on{background:#0284c7;color:#fff}
+.tabs button.on.paid{background:#b45309}
+.swipehint{color:#7c8da3;font-size:12px;text-align:center;margin:2px 0 6px}
+.b-paid{background:#b45309;color:#fff;font-size:14px;padding:3px 12px}
 #toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:560px;margin:0 auto;background:#1e293b;border:1px solid #475569;border-radius:14px;padding:12px 14px;display:none;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:50;font-size:15px}
 #toast.show{display:flex}#toast span{flex:1}#toast button{white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>免費戰鬥陀螺比賽</h1>
+<h1 id="h1">免費戰鬥陀螺比賽</h1>
 <div class="sub" id="updated">載入中…</div>
 <div class="warn" id="stale" style="display:none"></div>
 <div class="remind" id="remind"></div>
+<div class="tabs" role="tablist">
+<button id="tabFree" class="on" role="tab">免費賽事</button>
+<button id="tabPaid" class="paid" role="tab">付費賽事</button>
+</div>
+<div class="swipehint" id="swipehint">← 手指往左滑看付費賽事</div>
 <div class="bar"><button id="ftoggle">篩選功能 ▾</button><span class="sub" id="count" style="margin:0"></span></div>
 <div class="filters" id="filters">
 <input type="search" id="q" placeholder="搜尋比賽、地點、主辦、獎品…">
@@ -87,7 +98,7 @@ label.tgl{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
-let items=[],expanded=new Set(),lastCollected=null,shareKey=new URLSearchParams(location.search).get("event");
+let items=[],page="free",expanded=new Set(),lastCollected=null,shareKey=new URLSearchParams(location.search).get("event");
 let sel={region:"全部",city:"全部",division:"全部",format:"全部",plat:"全部"};
 const DEFAULT_OPEN_CITIES=new Set(["台北市","新北市"]);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){return{}}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
@@ -118,8 +129,16 @@ function eventBadge(it){const dl=daysLeft(it.event_at);
 const STATUS={open:["可報名","b-open"],onsite:["現場報名","b-onsite"],lottery:["抽選","b-lottery"],full:["已額滿","b-full"],announced:["名單已公布","b-announced"],waitlist:["候補","b-lottery"]};
 function statusBadge(it){const s=STATUS[it.registration_status]||STATUS.open;
  return '<span class="badge '+s[1]+'">'+s[0]+'</span>'}
-function feeBadge(it){return it.fee_status==="unlisted"
+function feeBadge(it){if(it.fee_status==="paid")
+  return '<span class="badge b-paid">報名費 '+(it.fee_text?esc(it.fee_text):(it.fee_amount!=null?it.fee_amount+"元":"見原文"))+'</span>';
+ return it.fee_status==="unlisted"
  ?'<span class="badge b-unlisted">未列報名費</span>':'<span class="badge b-free">免費</span>'}
+function inPage(it){return page==="paid"?it.fee_status==="paid":it.fee_status!=="paid"}
+function setPage(p){if(page===p)return;page=p;
+ $("#tabFree").classList.toggle("on",p==="free");$("#tabPaid").classList.toggle("on",p==="paid");
+ $("#h1").textContent=p==="paid"?"付費戰鬥陀螺比賽":"免費戰鬥陀螺比賽";
+ $("#swipehint").textContent=p==="paid"?"手指往右滑回免費賽事 →":"← 手指往左滑看付費賽事";
+ render();window.scrollTo({top:0,behavior:"smooth"})}
 function isNew(it){if(!it.created_at||!lastCollected)return false;
  return new Date(it.created_at)>=new Date(lastCollected)-6e4}
 const colors=[["#0c4a6e","#0284c7"],["#7c2d12","#f97316"],["#134e4a","#14b8a6"],["#831843","#ec4899"],["#365314","#84cc16"],["#713f12","#f59e0b"],["#581c87","#a855f7"],["#7f1d1d","#ef4444"]];
@@ -197,6 +216,7 @@ function card(it,i){const key=keyOf(it),isJ=isJoined(it),dim=["full","announced"
 function render(){renderRemind();
  const q=$("#q").value.trim();let list=items.filter(it=>{
   if(daysLeft(it.event_at)<0)return false;
+  if(!inPage(it))return false;
   if(sel.region!=="全部"&&it.region!==sel.region)return false;
   if(sel.city!=="全部"&&it.city!==sel.city)return false;
   if(sel.division!=="全部"&&it.division!==sel.division)return false;
@@ -210,8 +230,8 @@ function render(){renderRemind();
  list.sort((a,b)=>s==="capacity"?(b.capacity_count||0)-(a.capacity_count||0)
   :s==="regdeadline"?((a.registration_deadline_at?new Date(a.registration_deadline_at):new Date(864e13))-(b.registration_deadline_at?new Date(b.registration_deadline_at):new Date(864e13)))
   :new Date(a.event_at)-new Date(b.event_at));
- const newCount=items.filter(it=>daysLeft(it.event_at)>=0&&isNew(it)).length;
- $("#count").textContent="共 "+list.length+" 場"+(newCount?" · 新增 "+newCount+" 場":"");
+ const newCount=items.filter(it=>daysLeft(it.event_at)>=0&&inPage(it)&&isNew(it)).length;
+ $("#count").textContent=(page==="paid"?"付費":"免費")+"共 "+list.length+" 場"+(newCount?" · 新增 "+newCount+" 場":"");
  $("#list").innerHTML=list.length?list.map(card).join(""):'<div class="empty">沒有符合的比賽</div>';
  const active=q||Object.values(sel).some(v=>v!=="全部")||$("#onlyAvail").checked||$("#onlyUnjoined").checked||$("#onlyFav").checked;
  $("#ftoggle").innerHTML="篩選功能 "+($("#filters").classList.contains("open")?"▴":"▾")+(active?'<span class="dot"></span>':"")}
@@ -249,6 +269,15 @@ $("#ftoggle").onclick=()=>{$("#filters").classList.toggle("open");render()};
 ["q","sort","onlyAvail","onlyUnjoined","onlyFav"].forEach(id=>$("#"+id).addEventListener("input",render));
 function chips(el,vals,key){el.innerHTML=vals.map(v=>'<button class="chip'+(sel[key]===v?" on":"")+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("");
  el.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{sel[key]=b.dataset.v;chips(el,vals,key);render()})}
+$("#tabFree").onclick=()=>setPage("free");
+$("#tabPaid").onclick=()=>setPage("paid");
+let touchX=null,touchY=null;
+document.addEventListener("touchstart",e=>{const t=e.changedTouches[0];touchX=t.clientX;touchY=t.clientY},{passive:true});
+document.addEventListener("touchend",e=>{if(touchX===null)return;const t=e.changedTouches[0];
+ const dx=t.clientX-touchX,dy=t.clientY-touchY;touchX=touchY=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;
+ if(dx<0&&page==="free")setPage("paid");
+ else if(dx>0&&page==="paid")setPage("free")},{passive:true});
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
  items=(data.items||[]).filter(it=>daysLeft(it.event_at)>=0);
  lastCollected=data.last_collected_at||null;
@@ -261,7 +290,9 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(data=>{
  chips($("#divisions"),["全部",...new Set(items.map(it=>it.division).filter(Boolean))],"division");
  chips($("#formats"),["全部",...new Set(items.map(it=>it.format).filter(Boolean))],"format");
  chips($("#plats"),["全部",...new Set(items.flatMap(it=>it.platforms||[]))],"plat");
- if(shareKey)expanded.add(shareKey);
+ if(shareKey){expanded.add(shareKey);const sit=items.find(it=>keyOf(it)===shareKey);
+  if(sit&&sit.fee_status==="paid"){page="paid";$("#tabFree").classList.remove("on");$("#tabPaid").classList.add("on");
+   $("#h1").textContent="付費戰鬥陀螺比賽";$("#swipehint").textContent="手指往右滑回免費賽事 →"}}
  render();
  if(shareKey){const el=document.getElementById("card-"+encodeURIComponent(shareKey));
   if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),150)}
